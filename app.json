@@ -62,6 +62,16 @@
         }
       ]
     ],
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "experiments": {
+      "baseUrl": "/Runner-pro"
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "name": "RUNNER PRO",
+      "themeColor": "#0e0f10",
+      "backgroundColor": "#0e0f10"
+    }
   }
 }

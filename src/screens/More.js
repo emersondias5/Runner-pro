@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Linking, Platform, Pressable, Switch, Text, View } from 'react-native';
 import { bestStreak, best5, fP, fT, lvl, lvlName, sumKm, today, xp } from '../lib/plan';
-import { Health, healthName, mergeImported } from '../lib/health';
+import { Health, healthName, inExpoGo, mergeImported } from '../lib/health';
 import { wipe, emptyState } from '../lib/store';
 import { Bar, Btn, C, Card, s } from '../ui';
 
@@ -68,6 +68,17 @@ function HealthCard({ st, set, notify }) {
       try { require('react-native-health-connect').openHealthConnectSettings(); } catch (e) { Linking.openSettings(); }
     }
   };
+
+  if (inExpoGo) {
+    return (
+      <Card>
+        <Text style={s.h3}>{healthName}</Text>
+        <Text style={[s.mu, { marginTop: 6 }]}>
+          Você está usando a versão de teste (Expo Go). A conexão com o {healthName} só funciona no app instalado pelo TestFlight.
+        </Text>
+      </Card>
+    );
+  }
 
   return (
     <Card accent={h.connected}>

@@ -1,6 +1,10 @@
 // Integração com Apple Health (iOS) e Health Connect (Android).
 // As bibliotecas nativas são carregadas só na plataforma certa, para o app não quebrar na outra.
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
+
+// No Expo Go (e no Snack) as bibliotecas de saúde não existem: o app roda sem elas.
+export const inExpoGo = Constants.executionEnvironment === 'storeClient' || Platform.OS === 'web';
 
 const RUNNING_HK = 37; // HKWorkoutActivityType.running
 const RUNNING_HC = 56; // ExerciseType.RUNNING no Health Connect
@@ -173,7 +177,7 @@ const none = {
   async saveRun() { return null; },
 };
 
-export const Health = Platform.OS === 'ios' ? ios : Platform.OS === 'android' ? android : none;
+export const Health = inExpoGo ? none : Platform.OS === 'ios' ? ios : Platform.OS === 'android' ? android : none;
 
 // Junta corridas importadas com as do app, sem duplicar.
 // Uma corrida do app que já foi salva no Saúde guarda o mesmo extId, então não volta como cópia.

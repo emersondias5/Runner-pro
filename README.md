@@ -10,7 +10,17 @@ Treinador de corrida para iPhone e Android, feito com Expo (SDK 58).
 - **Apple Saúde (iOS) e Health Connect (Android):** importa corridas dos últimos 90 dias,
   lê a frequência cardíaca do relógio durante a corrida e salva as corridas feitas no app
 
-## Primeira versão no iPhone (só pelo celular)
+## Testar de graça no iPhone (Expo Go, sem Apple Developer pago)
+
+1. Instale o **Expo Go** pela App Store e entre com a conta Expo.
+2. No Safari, abra **snack.expo.dev** e entre com a mesma conta Expo.
+3. No menu do Snack, toque em **Import git repository** e cole o link deste repositório.
+4. Escolha **iOS** na pré-visualização e abra no Expo Go (ou leia o QR code com a câmera).
+
+No Expo Go o app roda completo, menos a conexão com o Apple Saúde, que só funciona no app do TestFlight.
+Se o Snack avisar que a versão do SDK não é aceita pelo Expo Go, é porque o Expo Go da loja ainda não chegou ao SDK 58.
+
+## Primeira versão no iPhone (só pelo celular, exige Apple Developer pago)
 
 1. Abra **launch.expo.dev** no Safari.
 2. Cole o link deste repositório e escolha **App Store**.

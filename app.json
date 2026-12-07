@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "RUNNER PRO",
+    "slug": "runner-pro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0e0f10",
+    "scheme": "runnerpro",
+    "ios": {
+      "bundleIdentifier": "com.emersondias5.runnerpro",
+      "supportsTablet": false,
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "O RUNNER PRO usa sua localização para medir distância, ritmo e o trajeto das corridas."
+      }
+    },
+    "android": {
+      "package": "com.emersondias5.runnerpro",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.health.READ_EXERCISE",
+        "android.permission.health.WRITE_EXERCISE",
+        "android.permission.health.READ_DISTANCE",
+        "android.permission.health.WRITE_DISTANCE",
+        "android.permission.health.READ_HEART_RATE",
+        "android.permission.health.READ_TOTAL_CALORIES_BURNED",
+        "android.permission.health.WRITE_TOTAL_CALORIES_BURNED"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0e0f10"
+      }
+    },
+    "plugins": [
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "O RUNNER PRO lê suas corridas e sua frequência cardíaca para ajustar o seu plano de treino.",
+          "NSHealthUpdateUsageDescription": "O RUNNER PRO salva as corridas que você faz no app dentro do app Saúde.",
+          "background": false
+        }
+      ],
+      "react-native-health-connect",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O RUNNER PRO usa sua localização para medir distância, ritmo e o trajeto das corridas."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "minSdkVersion": 26
+          }
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png"
+  }
+}
